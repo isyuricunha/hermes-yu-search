@@ -1,0 +1,26 @@
+[project]
+name = "hermes-yu-search"
+version = "1.5.0"
+description = "Multi-provider research with exact source attribution and cached extracts."
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"
+
+[tool.semantic_release]
+allow_zero_version = true
+version_toml = ["pyproject.toml:project.version"]
+version_variables = ["plugin.yaml:version"]
+tag_format = "v{version}"
+commit_message = "chore(release): {version} [skip ci]"
+
+[tool.semantic_release.branches.main]
+match = "main"
+prerelease = false
+
+[tool.semantic_release.changelog]
+mode = "update"
+insertion_flag = "<!-- version list -->"
+
+[tool.semantic_release.changelog.default_templates]
+changelog_file = "CHANGELOG.md"
+mask_initial_release = false

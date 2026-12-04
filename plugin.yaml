@@ -1,0 +1,8 @@
+name: yu-search
+version: "1.5.0"
+description: "Multi-provider web research with Exa Deep, Tavily Advanced and free TinyFish Search/Fetch. Optional tool; does not change web backends."
+author: isyuricunha
+provides_tools:
+  - yu_search
+  - yu_search_read
+license: "MIT"

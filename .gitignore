@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+*.log
+*.sqlite*
+*.db
+*.jsonl
+settings.json
+config.yaml
+plugin-data/
+coverage/
