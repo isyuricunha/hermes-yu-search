@@ -1,6 +1,16 @@
-# YuSearch v1.3
+# Hermes YuSearch
 
 An isolated Hermes plugin with optional search and cached-read tools, `yu_search`. It never changes the configured Hermes web backends.
+
+## Purpose and use cases
+
+Combine configured search providers for broader research coverage without replacing Hermes' web backend. Provide explicit source rankings and bounded cached extracts, with a free-mode option and separate provider cost considerations.
+
+Typical use cases:
+
+- Find official documentation and corroborating sources for a technical decision.
+- Compare search coverage across configured providers using parallel mode.
+- Use deep mode to inspect top page extracts, or free mode when paid provider search is not desired.
 
 ## Modes
 
