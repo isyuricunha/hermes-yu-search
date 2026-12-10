@@ -91,6 +91,27 @@ class YuSearchTests(unittest.TestCase):
                     "http://mybox.local/x", "http://example.org:8888/x"):
             self.assertEqual(engine.canonical_url(url), "", url)
 
+    def test_native_url_guard_rejects_sensitive_names_and_unsafe_urls(self):
+        # Use the installed Hermes redactor, with only DNS/network safety mocked.
+        try:
+            from utils import url_safety
+            from agent.redact import redact_for_egress
+        except ImportError:
+            self.skipTest("requires a native Hermes 1.0 runtime")
+        with patch.object(url_safety, "is_safe_url", return_value=True) as safe:
+            self.assertTrue(engine._safe_extract_url("https://example.org/a?page=1&q=hello"))
+            safe.assert_called_once()
+            for suffix in ("token=dummy", "token=***", "token=", "accessToken=dummy",
+                           "%2561pi_key=dummy", "X-Amz-Signature=dummy"):
+                with self.subTest(suffix=suffix):
+                    self.assertFalse(engine._safe_extract_url("https://example.org/a?" + suffix))
+            self.assertFalse(engine._safe_extract_url("http://127.0.0.1/"))
+            safe.assert_called_once()
+        with patch.object(url_safety, "is_safe_url", return_value=False):
+            self.assertFalse(engine._safe_extract_url("https://example.org/a"))
+        with patch.object(url_safety, "is_safe_url", side_effect=RuntimeError("fixture")):
+            self.assertFalse(engine._safe_extract_url("https://example.org/a"))
+
     def test_weighted_rrf_deduplicates_across_engines(self):
         result = engine.run("finding research", mode="parallel")
         self.assertTrue(result["success"])

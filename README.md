@@ -110,3 +110,7 @@ Requires a compatible Hermes Agent with the native web provider registry, native
 ## License
 
 MIT.
+
+### Hermes 1.0 compatibility
+
+Deep extraction uses the forced native URL credential redactor and SSRF validator. Credential-named parameters, including empty and already masked values, unsafe addresses, and unavailable security APIs prevent extraction. Run the native compatibility tests with `hermes --run-module unittest discover -s tests -p test_engine.py`.

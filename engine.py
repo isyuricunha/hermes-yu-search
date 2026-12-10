@@ -317,8 +317,27 @@ def summarize_sources(
 
 
 def _safe_extract_url(url: str) -> bool:
-    from tools.url_safety import is_safe_url, sensitive_query_param_name
-    return canonical_url(url) != "" and not sensitive_query_param_name(url) and is_safe_url(url)
+    # Use Hermes' current forced egress policy, not the removed query-name helper.
+    # Never send a redacted URL: credentials and ambiguous redaction are a refusal.
+    if not canonical_url(url):
+        return False
+    try:
+        from agent.redact import redact_for_egress
+        from utils.url_safety import is_safe_url
+
+        if redact_for_egress(url, urls=True) != url:
+            return False
+        # A credential parameter may already contain a redacted or empty value.
+        # Ask the same native policy about each name with a non-secret sentinel.
+        for name, _value in parse_qsl(urlsplit(url).query, keep_blank_values=True):
+            probe = "https://example.org/?" + urlencode([(name, "yu_url_guard_probe")])
+            if redact_for_egress(probe, urls=True) != probe:
+                return False
+        return is_safe_url(url)
+    except Exception:
+        # An unavailable safety API is never permission to fetch.
+        LOG.warning("YuSearch URL safety check unavailable; extraction skipped")
+        return False
 
 
 def _extract_top(
