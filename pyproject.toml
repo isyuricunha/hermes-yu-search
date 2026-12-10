@@ -1,6 +1,6 @@
 [project]
 name = "hermes-yu-search"
-version = "1.5.0"
+version = "1.5.1"
 description = "Multi-provider research with exact source attribution and cached extracts."
 requires-python = ">=3.10"
 dependencies = []
