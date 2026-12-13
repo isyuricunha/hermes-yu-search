@@ -113,7 +113,7 @@ The plugin doesn't change the base `web.search_backend: exa`, `web.extract_backe
 
     hermes plugins install isyuricunha/hermes-yu-search --enable
 
-Requires a compatible Hermes Agent with the native web provider registry, native URL safety, and an available TinyFish Search/Fetch provider for free and deep modes. Parallel/deep use compatible registered Deep Exa and Advanced Tavily provider implementations; this repository does not supply those overrides or credentials. Missing providers are reported; the plugin does not replace your configured backends. Use native provider configuration and explicitly authorize any metered calls. The bundled skill yu-search:researching-with-yu-search is automatically registered. No network calls are made by the offline tests.
+Requires Hermes Agent 1.0.0 or a compatible later 1.x release with the native web provider registry, native URL safety, and an available TinyFish Search/Fetch provider for free and deep modes. Parallel/deep use compatible registered Deep Exa and Advanced Tavily provider implementations; this repository does not supply those overrides or credentials. Missing providers are reported; the plugin does not replace your configured backends. Use native provider configuration and explicitly authorize any metered calls. The bundled skill yu-search:researching-with-yu-search is automatically registered. No network calls are made by the offline tests.
 
     python -B -m unittest discover -s tests -v
 
