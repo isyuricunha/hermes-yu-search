@@ -124,3 +124,11 @@ MIT.
 ### Hermes 1.0 compatibility
 
 Deep extraction uses the forced native URL credential redactor and SSRF validator. Credential-named parameters, including empty and already masked values, unsafe addresses, and unavailable security APIs prevent extraction. Run the native compatibility tests with `hermes --run-module unittest discover -s tests -p test_engine.py`.
+
+## Release automation
+
+After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.
+
+Run `node --test release/manifest.test.mjs` from the checkout root with Node.js 26 to check version handling without publishing. After a release, fast-forward a clean development checkout with `git pull --ff-only`. Update the installed plugin separately with `hermes plugins update yu-search`.
+
+If publication stops after a version commit, compare the tested commit, changelog, tag, Git notes and GitHub release before retrying. Restore only missing artifacts from the verified release commit. Never move a published tag.
